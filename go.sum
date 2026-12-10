@@ -38,6 +38,8 @@ github.com/circleci/ex v1.0.25455-2efc35c h1:mBq1TaHJ2s649IxwFX1mdx1ZXZIBKG8MEow
 github.com/circleci/ex v1.0.25455-2efc35c/go.mod h1:aHruFEGdjcqPdpGvp9Vcf7C8wpcCyN1NZ0yvACpLzNk=
 github.com/circleci/ex v1.0.25779-7a1a4bc h1:ofzNGi3RTI7TPotXpbsF0P520RRDc1AojagFwWMuIo4=
 github.com/circleci/ex v1.0.25779-7a1a4bc/go.mod h1:6YOMgpFCrWb7A4zmQFUujRRbyL7nn9q1xSq1oCou/Qw=
+github.com/circleci/ex v1.0.25917-dda74b1 h1:I0BayM4Rqij3G+e9zZ6f7IzLDdwaaaRqCb85NalQWKs=
+github.com/circleci/ex v1.0.25917-dda74b1/go.mod h1:6YOMgpFCrWb7A4zmQFUujRRbyL7nn9q1xSq1oCou/Qw=
 github.com/cloudwego/base64x v0.1.6 h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=
 github.com/cloudwego/base64x v0.1.6/go.mod h1:OFcloc187FXDaYHvrNIjxSe8ncn0OOM8gEHfghB2IPU=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
