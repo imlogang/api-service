@@ -6,7 +6,7 @@ toolchain go1.27.5
 
 require (
 	github.com/alecthomas/kong v1.17.0
-	github.com/circleci/ex v1.0.25779-7a1a4bc
+	github.com/circleci/ex v1.0.25917-dda74b1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/pressly/goose/v3 v3.30.2
