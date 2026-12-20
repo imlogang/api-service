@@ -49,9 +49,8 @@ commands:
             
 jobs:
   build-image:
-    machine:
-      image: ubuntu-2404:current
-    resource_class: large.gen2
+    machine: true
+    resource_class: logan/mro_medium
     steps:
       - checkout
       - get-tag
