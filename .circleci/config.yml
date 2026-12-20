@@ -50,7 +50,7 @@ commands:
 jobs:
   build-image:
     machine: true
-    resource_class: logan/mro_medium
+    resource_class: logan/mro_large
     steps:
       - checkout
       - get-tag
