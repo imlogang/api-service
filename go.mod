@@ -8,7 +8,7 @@ require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/circleci/ex v1.0.26027-9cf9d49
 	github.com/gin-gonic/gin v1.13.0
-	github.com/jackc/pgx/v5 v5.14.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/pressly/goose/v3 v3.30.2
 	go.opentelemetry.io/otel v1.48.0
 	gotest.tools/v3 v3.5.2
