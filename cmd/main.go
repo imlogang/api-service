@@ -10,6 +10,7 @@ import (
 	"github.com/alecthomas/kong"
 	"github.com/circleci/ex/httpserver"
 	"github.com/circleci/ex/httpserver/healthcheck"
+	"github.com/circleci/ex/rootcerts"
 	"github.com/circleci/ex/termination"
 	"github.com/imlogang/api-service/cmd/setup"
 	"github.com/imlogang/api-service/internal/db"
@@ -31,6 +32,10 @@ type cli struct {
 }
 
 func main() {
+	if err := rootcerts.UpdateDefaultTransport(); err != nil {
+		log.Fatal(err)
+	}
+
 	ctx := context.Background()
 	err := run(ctx, Version, Date)
 	if err != nil && !errors.Is(err, termination.ErrTerminated) {
