@@ -37,7 +37,10 @@ help_lint="Run lint"
 lint() {
   set -x
   export PATH="$(go env GOPATH)/bin:$PATH"
-  curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b "$(go env GOPATH)/bin" v2.15.0
+  local version=2.15.0
+  if ! golangci-lint version 2>/dev/null | grep -q "version ${version} "; then
+    curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b "$(go env GOPATH)/bin" "v${version}"
+  fi
   golangci-lint run
 }
 

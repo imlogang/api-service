@@ -1,7 +1,6 @@
 version: 2.1
 
 orbs:
-  go: circleci/go@4.0.4
   reusable-commands: logan/reusable-commands@0
 
 executors:
@@ -22,7 +21,7 @@ executors:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
           POSTGRES_DB: beemoviebot
-      - image: postgres:18.7
+      - image: postgres:18.7-alpine
         user: "postgres"
         environment:
           POSTGRES_DB: beemoviebot
@@ -130,12 +129,18 @@ jobs:
           name: Wait for DB
           command: |
             until pg_isready -h localhost -p 5432; do sleep 1; done
-      - go/with-cache:
-          mod: true
-          steps:
-            - run:
-                name: run all tests
-                command: ./do run_tests_ci
+      - restore_cache:
+          keys:
+            - v1-test-{{ checksum "go.sum" }}
+            - v1-test-
+      - run:
+          name: run all tests
+          command: ./do run_tests_ci
+      - save_cache:
+          key: v1-test-{{ checksum "go.sum" }}
+          paths:
+            - ~/.cache/go-build
+            - ~/go/pkg/mod
       - store_test_results:
           path: junit.xml
 
@@ -143,12 +148,20 @@ jobs:
     executor: lint
     steps:
       - checkout
-      - go/with-cache:
-          mod: true
-          steps:
-            - run:
-                name: lint code
-                command: ./do lint
+      - restore_cache:
+          keys:
+            - v1-lint-{{ checksum "go.sum" }}-{{ checksum "do" }}
+            - v1-lint-
+      - run:
+          name: lint code
+          command: ./do lint
+      - save_cache:
+          key: v1-lint-{{ checksum "go.sum" }}-{{ checksum "do" }}
+          paths:
+            - ~/.cache/go-build
+            - ~/go/pkg/mod
+            - ~/.cache/golangci-lint
+            - ~/go/bin/golangci-lint
 
   helm-lint:
     executor: deploy
