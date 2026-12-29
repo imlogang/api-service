@@ -1,6 +1,4 @@
-FROM alpine:latest
-RUN apk --no-cache upgrade \
-    && apk --no-cache add ca-certificates curl
-WORKDIR /
+FROM scratch
 COPY target/api-service /api-service
+USER 65532:65532
 ENTRYPOINT ["/api-service"]
