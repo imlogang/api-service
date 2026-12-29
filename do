@@ -13,6 +13,26 @@ run_tests_ci() {
   go list ./...  | circleci tests run --command "xargs gotestsum --junitfile junit.xml --format testname -- -v -count=1"
 }
 
+# shellcheck disable=SC2034
+help_build_binary="Build the linux/amd64 binary into target/api-service (VERSION and BUILD_DATE set the version info)"
+build_binary() {
+  local version="${VERSION:-dev}"
+  local date="${BUILD_DATE:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
+  mkdir -p target
+  CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+    go build \
+      -ldflags "-s -w -X main.Version=${version} -X main.Date=${date}" \
+      -o target/api-service \
+      ./cmd/main.go
+}
+
+# shellcheck disable=SC2034
+help_build_image="Build the binary, then the Docker image (tagged imlogang/go-api:\${TAG:-dev})"
+build_image() {
+  build_binary
+  docker build -t "imlogang/go-api:${TAG:-dev}" .
+}
+
 help_lint="Run lint"
 lint() {
   set -x

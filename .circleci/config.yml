@@ -48,12 +48,37 @@ commands:
               echo $TAG
             
 jobs:
+  build-binary:
+    executor: lint
+    steps:
+      - checkout
+      - get-tag
+      - restore_cache:
+          keys:
+            - v1-build-binary-{{ checksum "go.sum" }}
+            - v1-build-binary-
+      - run:
+          name: Build binary
+          command: |
+            VERSION=$TAG BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) ./do build_binary
+      - save_cache:
+          key: v1-build-binary-{{ checksum "go.sum" }}
+          paths:
+            - ~/.cache/go-build
+            - ~/go/pkg/mod
+      - persist_to_workspace:
+          root: .
+          paths:
+            - target/api-service
+
   build-image:
     machine: true
     resource_class: logan/mro_large
     steps:
       - checkout
       - get-tag
+      - attach_workspace:
+          at: .
       - run:
           name: Docker Login
           command: |
@@ -61,11 +86,7 @@ jobs:
       - run:
           name: Docker Build
           command: |
-            docker build \
-              --build-arg VERSION=$TAG \
-              --build-arg BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
-              -t imlogang/go-api:$TAG \
-              .
+            docker build -t imlogang/go-api:$TAG .
       - reusable-commands/install_trivy
       - run:
           name: scan image
@@ -143,6 +164,7 @@ workflows:
       - test
       - lint
       - helm-lint
+      - build-binary
       - build-image:
           context:
             - docker_stuff
@@ -150,6 +172,7 @@ workflows:
             - test
             - lint
             - helm-lint
+            - build-binary
           filters:
             branches:
               only:
