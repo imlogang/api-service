@@ -53,14 +53,24 @@ jobs:
     steps:
       - checkout
       - get-tag
-      - go/with-cache:
-          mod: true
-          key: build-binary
-          steps:
-            - run:
-                name: Build binary
-                command: |
-                  VERSION=$TAG BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) ./do build_binary
+      # Plain cache steps rather than go/with-cache: the orb's keys include
+      # {{ arch }}, which on these runners carries the CPU model (e.g.
+      # arch1-linux-amd64-6_158 vs 6_165), so jobs landing on different nodes
+      # never hit. The binary is always built for linux/amd64, so go.sum is
+      # all the key needs.
+      - restore_cache:
+          keys:
+            - v1-build-binary-{{ checksum "go.sum" }}
+            - v1-build-binary-
+      - run:
+          name: Build binary
+          command: |
+            VERSION=$TAG BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ) ./do build_binary
+      - save_cache:
+          key: v1-build-binary-{{ checksum "go.sum" }}
+          paths:
+            - ~/.cache/go-build
+            - ~/go/pkg/mod
       - persist_to_workspace:
           root: .
           paths:
